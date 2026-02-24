@@ -16,7 +16,7 @@ def download_image(image_id):
 if __name__ == "__main__":
   image_ids = list(range(10,40))
 
-  print("Start downloadwith Threading...")
+  print("Start download with Threading...")
   start = time.time()
 
   with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
