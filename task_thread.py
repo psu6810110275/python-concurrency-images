@@ -12,3 +12,14 @@ def download_image(image_id):
     with open(f"images/img_{image_id}.jpg", "wb") as f:
       f.write(response.content)
     print(f"Thread: Already load {image_id} image")
+
+if __name__ == "__main__":
+  image_ids = list(range(10,40))
+
+  print("Start downloadwith Threading...")
+  start = time.time()
+
+  with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+    executor.map(download_image, image_ids)
+
+  print(f"\nTime to use is: {time.time() - start:.2f} s")
